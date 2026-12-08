@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple and elegant task manager to organize your day." />
+  <title>Bloom Tasks | To-Do Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="message" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Bloom Tasks home">
+        <span class="brand-mark">✿</span>
+        <span>Bloom<span class="brand-light">Tasks</span></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+        <a class="nav-item" href="#task-section"><span class="nav-icon">☷</span> My Tasks</a>
+        <a class="nav-item" href="#task-section" onclick="document.getElementById('filterSelect').value='completed'; applyFilters();"><span class="nav-icon">✓</span> Completed</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <div class="note-flower">✿</div>
+        <h3>One step at a time.</h3>
+        <p>Small progress is still progress. Keep going!</p>
+      </div>
+      <div class="sidebar-footer"><span class="online-dot"></span> Your space, your pace</div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1>Good things take <span>time.</span></h1>
+          <p class="welcome-copy">Plan your day, focus on what matters, and make it happen.</p>
+        </div>
+        <div class="date-pill"><span>✧</span> Make today count</div>
+      </header>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card stat-total">
+          <div class="stat-top"><span class="stat-label">TOTAL TASKS</span><span class="stat-icon">▤</span></div>
+          <div class="stat-number" id="totalTasks">0</div>
+          <p class="stat-caption">Everything on your list</p>
+        </article>
+        <article class="stat-card stat-pending">
+          <div class="stat-top"><span class="stat-label">PENDING</span><span class="stat-icon">◷</span></div>
+          <div class="stat-number" id="pendingTasks">0</div>
+          <p class="stat-caption">Ready for your attention</p>
+        </article>
+        <article class="stat-card stat-completed">
+          <div class="stat-top"><span class="stat-label">COMPLETED</span><span class="stat-icon">✓</span></div>
+          <div class="stat-number" id="completedTasks">0</div>
+          <p class="stat-caption">Look at you go!</p>
+        </article>
+      </section>
+
+      <section class="panel add-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MAKE IT HAPPEN</p>
+            <h2>Add a new task</h2>
+          </div>
+          <span class="heading-sparkle">✧</span>
+        </div>
+        <div class="input-area">
+          <label class="field task-field">
+            <span>Task name</span>
+            <input type="text" id="task" placeholder="What would you like to get done?" autocomplete="off" aria-label="Task name">
+          </label>
+          <label class="field">
+            <span>Due date</span>
+            <input type="date" id="date" aria-label="Due date">
+          </label>
+          <label class="field">
+            <span>Time</span>
+            <input type="time" id="time" aria-label="Task time">
+          </label>
+          <button id="submitBtn" class="primary-btn" type="button" onclick="sendData()">＋ Add task</button>
+        </div>
+      </section>
+
+      <section class="panel task-panel" id="task-section">
+        <div class="task-header">
+          <div>
+            <p class="eyebrow">STAY ON TRACK</p>
+            <h2>My tasks <span class="tiny-flower">✿</span></h2>
+          </div>
+          <div class="task-controls">
+            <input type="search" id="searchInput" placeholder="⌕  Search tasks..." aria-label="Search tasks" oninput="applyFilters()">
+            <select id="filterSelect" aria-label="Filter tasks" onchange="applyFilters()">
+              <option value="all">All tasks</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+            <select id="sortSelect" aria-label="Sort tasks" onchange="applyFilters()">
+              <option value="oldest">Oldest first</option>
+              <option value="newest">Newest first</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="emptyMessage" class="empty-message">No tasks yet. Add one above and let’s get started ✿</p>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Due date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="taskBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">Made with care <span>✿</span> A little progress every day.</footer>
+    </main>
+  </div>
+
+  <div id="deletePopup" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <div class="modal-card">
+      <div class="modal-icon">!</div>
+      <h3 id="deleteTitle">Delete this task?</h3>
+      <p>This task will be removed from your list. You can't undo this action.</p>
+      <div class="popup-buttons">
+        <button id="cancelDelete" type="button" onclick="cancelDelete()">Keep task</button>
+        <button id="confirmDelete" type="button" onclick="confirmDelete()">Yes, delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

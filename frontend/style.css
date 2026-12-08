@@ -1,0 +1,730 @@
+/* ================================
+   GLOBAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #11152b, #202b52, #111827);
+    color: #ffffff;
+    padding: 30px 15px;
+}
+
+
+/* ================================
+   SUCCESS / ERROR MESSAGE
+================================ */
+
+#message {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    padding: 12px 25px;
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.container {
+    width: 950px;
+    max-width: 94%;
+    height: 680px;
+
+    margin: 0 auto;
+    padding: 30px;
+
+    background: #171b2e;
+    border: 1px solid #334155;
+    border-radius: 18px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+
+/* ================================
+   TITLE
+================================ */
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+
+/* ================================
+   INPUT AREA
+================================ */
+
+.input-area {
+    display: grid;
+    grid-template-columns: 1fr 145px 125px 90px;
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+#task,
+#date,
+#time {
+    height: 44px;
+    padding: 0 13px;
+
+    border-radius: 8px;
+    border: 1px solid #475569;
+
+    outline: none;
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+#task {
+    background: #0f172a;
+    color: white;
+}
+
+#date,
+#time {
+    background: #ffffff;
+    color: #111827;
+}
+
+#task::placeholder {
+    color: #64748b;
+}
+
+#task:focus,
+#date:focus,
+#time:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+
+/* ================================
+   ADD / UPDATE BUTTON
+================================ */
+
+#submitBtn {
+    height: 44px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#submitBtn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+#submitBtn:active {
+    transform: translateY(0);
+}
+
+
+/* ================================
+   TASK HEADER
+================================ */
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.task-header h3 {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+
+/* ================================
+   SEARCH / FILTER / SORT
+================================ */
+
+.task-controls {
+    display: flex;
+    gap: 8px;
+}
+
+#searchInput,
+#filterSelect,
+#sortSelect {
+    height: 36px;
+
+    border-radius: 7px;
+    border: 1px solid #475569;
+
+    outline: none;
+
+    background: #0f172a;
+    color: #ffffff;
+
+    font-size: 13px;
+}
+
+#searchInput {
+    width: 190px;
+    padding: 0 11px;
+}
+
+#filterSelect,
+#sortSelect {
+    padding: 0 8px;
+    cursor: pointer;
+}
+
+#searchInput::placeholder {
+    color: #64748b;
+}
+
+#searchInput:focus,
+#filterSelect:focus,
+#sortSelect:focus {
+    border-color: #3b82f6;
+}
+
+
+/* ================================
+   EMPTY MESSAGE
+================================ */
+
+#emptyMessage {
+    text-align: center;
+    color: #64748b;
+
+    font-size: 14px;
+
+    padding: 30px 0;
+
+    display: none;
+}
+
+
+/* ================================
+   TABLE CONTAINER
+================================ */
+
+.table-container {
+    height: 350px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    background: #111827;
+}
+
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+.table-container::-webkit-scrollbar {
+    width: 7px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+
+/* ================================
+   TABLE
+================================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    background: #1e293b;
+    color: #cbd5e1;
+
+    padding: 13px 10px;
+
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    border-bottom: 1px solid #475569;
+}
+
+td {
+    padding: 12px 10px;
+
+    color: #e2e8f0;
+
+    font-size: 13px;
+
+    border-bottom: 1px solid #263244;
+
+    text-align: center;
+
+    word-wrap: break-word;
+}
+
+
+/* ================================
+   COLUMN WIDTHS
+================================ */
+
+th:nth-child(1),
+td:nth-child(1) {
+    width: 35%;
+    text-align: left;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 16%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+    width: 13%;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+    width: 14%;
+}
+
+th:nth-child(5),
+td:nth-child(5) {
+    width: 22%;
+}
+
+
+/* ================================
+   TABLE ROW HOVER
+================================ */
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: #1e293b;
+}
+
+
+/* ================================
+   CHECKBOX
+================================ */
+
+input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+
+    cursor: pointer;
+
+    accent-color: #2563eb;
+}
+
+
+/* ================================
+   COMPLETED TASK
+================================ */
+
+.completed-row {
+    background: rgba(34, 197, 94, 0.05);
+}
+
+.completed-task {
+    text-decoration: line-through;
+    color: #64748b !important;
+}
+
+
+/* ================================
+   EDIT / DELETE BUTTONS
+================================ */
+
+td button {
+    border: none;
+    border-radius: 6px;
+
+    padding: 7px 12px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin: 2px;
+
+    transition: 0.2s;
+}
+
+
+/* EDIT */
+
+td .edit {
+    background: #2563eb;
+    color: white;
+}
+
+td .edit:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+
+/* DELETE */
+
+td .delete {
+    background: #dc2626;
+    color: white;
+}
+
+td .delete:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+
+/* DISABLED EDIT */
+
+td .edit:disabled {
+    background: #334155;
+    color: #64748b;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* ================================
+   STATISTICS
+================================ */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.stat-box {
+    padding: 15px;
+
+    text-align: center;
+
+    background: #1e293b;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+}
+
+.stat-title {
+    color: #94a3b8;
+
+    font-size: 12px;
+    text-transform: uppercase;
+
+    margin-bottom: 7px;
+}
+
+.stat-number {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+
+/* ================================
+   DELETE POPUP
+================================ */
+
+.delete-popup {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 999;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ================================
+   POPUP BOX
+================================ */
+
+.popup-box {
+    width: 360px;
+    max-width: 90%;
+
+    padding: 25px;
+
+    background: #1e293b;
+
+    border: 1px solid #475569;
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.popup-box h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.popup-box p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+
+/* ================================
+   POPUP BUTTONS
+================================ */
+
+.popup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.popup-buttons button {
+    min-width: 90px;
+
+    padding: 9px 15px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+/* CANCEL */
+
+#cancelDelete {
+    background: #475569;
+    color: white;
+}
+
+#cancelDelete:hover {
+    background: #64748b;
+}
+
+
+/* CONFIRM */
+
+#confirmDelete {
+    background: #dc2626;
+    color: white;
+}
+
+#confirmDelete:hover {
+    background: #b91c1c;
+}
+
+
+/* ================================
+   TABLE DATE / TIME
+================================ */
+
+td:nth-child(2),
+td:nth-child(3) {
+    color: #cbd5e1;
+}
+
+
+/* ================================
+   RESPONSIVE - TABLET
+================================ */
+
+@media (max-width: 800px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        height: auto;
+        min-height: 680px;
+
+        padding: 22px;
+
+        max-width: 96%;
+    }
+
+    .input-area {
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    #task {
+        grid-column: span 2;
+    }
+
+    #submitBtn {
+        grid-column: span 2;
+    }
+
+    .task-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .task-controls {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    #searchInput {
+        flex: 1;
+        min-width: 160px;
+    }
+
+    .table-container {
+        height: 350px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+}
+
+
+/* ================================
+   RESPONSIVE - MOBILE
+================================ */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 10px 5px;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 18px;
+
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .input-area {
+        grid-template-columns: 1fr;
+    }
+
+    #task {
+        grid-column: span 1;
+    }
+
+    #submitBtn {
+        grid-column: span 1;
+    }
+
+    .task-controls {
+        flex-direction: column;
+    }
+
+    #searchInput,
+    #filterSelect,
+    #sortSelect {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .stat-box {
+        padding: 12px;
+    }
+}

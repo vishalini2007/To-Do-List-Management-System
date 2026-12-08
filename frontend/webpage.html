@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Professional To Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SUCCESS / ERROR MESSAGE -->
+    <div id="message"></div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <!-- TITLE -->
+
+        <h1>To Do List</h1>
+
+        <p class="subtitle">
+            Organize your tasks and stay productive
+        </p>
+
+
+        <!-- INPUT AREA -->
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="task"
+                placeholder="Add a new task..."
+            >
+
+            <input
+                type="date"
+                id="date"
+            >
+
+            <input
+                type="time"
+                id="time"
+            >
+
+            <button
+                id="submitBtn"
+                onclick="sendData()"
+            >
+                Add
+            </button>
+
+        </div>
+
+
+        <!-- TASK HEADER -->
+
+        <div class="task-header">
+
+            <h3>TASK LIST</h3>
+
+
+            <div class="task-controls">
+
+                <!-- SEARCH -->
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                    oninput="applyFilters()"
+                >
+
+
+                <!-- FILTER -->
+
+                <select
+                    id="filterSelect"
+                    onchange="applyFilters()"
+                >
+
+                    <option value="all">
+                        All
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                </select>
+
+
+                <!-- SORT -->
+
+                <select
+                    id="sortSelect"
+                    onchange="applyFilters()"
+                >
+
+                    <option value="newest">
+                        Newest
+                    </option>
+
+                    <option value="oldest">
+                        Oldest
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- EMPTY MESSAGE -->
+
+        <p id="emptyMessage">
+            No tasks yet. Add one above!
+        </p>
+
+
+        <!-- TABLE -->
+
+        <div class="table-container">
+
+            <table id="taskTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Task</th>
+
+                        <th>Date</th>
+
+                        <th>Time</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="taskBody"></tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- BOTTOM STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-box">
+
+                <span class="stat-title">
+                    TOTAL
+                </span>
+
+                <span
+                    id="totalTasks"
+                    class="stat-number"
+                >
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <span class="stat-title">
+                    PENDING
+                </span>
+
+                <span
+                    id="pendingTasks"
+                    class="stat-number"
+                >
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <span class="stat-title">
+                    COMPLETED
+                </span>
+
+                <span
+                    id="completedTasks"
+                    class="stat-number"
+                >
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE CONFIRMATION POPUP -->
+
+    <div
+        id="deletePopup"
+        class="delete-popup"
+    >
+
+        <div class="popup-box">
+
+            <h3>
+                Delete Task?
+            </h3>
+
+
+            <p>
+                Are you sure you want to delete this task?
+            </p>
+
+
+            <div class="popup-buttons">
+
+                <button
+                    id="cancelDelete"
+                    class="cancel-btn"
+                    onclick="cancelDelete()"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmDelete"
+                    class="confirm-btn"
+                    onclick="confirmDelete()"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- AXIOS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js">
+    </script>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
